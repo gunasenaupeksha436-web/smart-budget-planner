@@ -8,31 +8,44 @@
 </head>
 <body>
   <div class="dashboard">
-    <div class="header">
-      <h1>📊 Smart Budget & Savings Planner</h1>
-      <p>Track your expenses, visualize spending, and grow your savings</p>
+    <div class="top-bar">
+      <div class="header-text">
+        <h1>📊 Smart Budget & Savings Planner</h1>
+        <p>Visualize your spending, track categories, and hit your savings goals</p>
+      </div>
+      <div class="toolbar-actions">
+        <select id="currencySelect" onchange="updateDashboard()">
+          <option value="Rs. ">🇱🇰 LKR (Rs.)</option>
+          <option value="$">🇺🇸 USD ($)</option>
+        </select>
+        <button class="icon-btn" onclick="downloadReport()" title="Download CSV Report">📥</button>
+        <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle Dark/Light Mode">🌙</button>
+        <button class="icon-btn danger" onclick="resetAll()" title="Reset All Data">🗑️</button>
+      </div>
     </div>
 
     <div class="main-grid">
       <!-- Left Panel: Inputs -->
       <div class="card">
-        <h3>1. Enter Monthly Income</h3>
+        <h3>1. Monthly Income</h3>
         <div class="input-row">
-          <input type="number" id="incomeInput" placeholder="Monthly Income (e.g., 50000)" oninput="updateDashboard()">
+          <input type="number" id="incomeInput" placeholder="Enter monthly income (e.g., 50000)" oninput="updateDashboard()">
         </div>
 
-        <h3>2. Add Expense</h3>
+        <h3>2. Add New Expense</h3>
         <div class="input-row">
-          <input type="text" id="expenseName" placeholder="Expense name (e.g., Groceries)">
-          <select id="expenseCategory">
-            <option value="Food">🍔 Food & Dining</option>
-            <option value="Bills">💡 Bills & Utilities</option>
-            <option value="Education">📚 Education & Books</option>
-            <option value="Personal">🛍️ Personal & Care</option>
-            <option value="Other">📦 Other</option>
-          </select>
-          <input type="number" id="expenseAmount" placeholder="Amount">
-          <button onclick="addExpense()">+ Add Expense</button>
+          <input type="text" id="expenseName" placeholder="Expense description (e.g., Groceries)">
+          <div class="split-inputs">
+            <select id="expenseCategory">
+              <option value="Food">🍔 Food</option>
+              <option value="Bills">💡 Bills</option>
+              <option value="Education">📚 Education</option>
+              <option value="Personal">🛍️ Personal</option>
+              <option value="Other">📦 Other</option>
+            </select>
+            <input type="number" id="expenseAmount" placeholder="Amount">
+          </div>
+          <button class="primary-btn" onclick="addExpense()">+ Add Expense</button>
         </div>
 
         <ul id="expenseList"></ul>
@@ -42,13 +55,13 @@
       <div class="card">
         <h3>3. Financial Overview</h3>
         <div class="kpi-row">
-          <div class="kpi">
+          <div class="kpi expense">
             <span>Total Expenses</span>
-            <strong id="totalExpenseDisplay">0</strong>
+            <strong id="totalExpenseDisplay">Rs. 0</strong>
           </div>
           <div class="kpi savings">
             <span>Net Savings</span>
-            <strong id="netSavingsDisplay">0</strong>
+            <strong id="netSavingsDisplay">Rs. 0</strong>
           </div>
         </div>
 
